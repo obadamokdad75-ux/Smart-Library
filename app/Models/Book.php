@@ -17,12 +17,12 @@ class Book extends Model
 
     public function category()
     {
-        return $this->belongsTo(Categories::class);
+        return $this->belongsTo(Category::class);
     }
 
     public function orderItems()
     {
-        return $this->hasMany(Order_items::class);
+        return $this->hasMany(Order_item::class);
     }
     public function favoritedBy()
     {
@@ -31,7 +31,7 @@ class Book extends Model
     }
     public function orders()
 {
-    return $this->belongsToMany(Orders::class, 'order_items')
+    return $this->belongsToMany(Order::class, 'order_items')
         ->withPivot(['quantity', 'unit_price', 'return_date'])
         ->withTimestamps();
 }

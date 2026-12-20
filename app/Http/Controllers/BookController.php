@@ -2,9 +2,82 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    //
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'category_id' => 'required',
+'integer',
+            'exists:categories,id',
+            'title'       => 'required','string',
+            'max:255',
+            'author'      => 'required',
+            'string',
+            'max:255',
+            'quantity'    => 'required',
+            'integer',
+            'min:0',
+            'price'       => 'required',
+            'numeric',
+            'min:0',
+            'description' => 'nullable',
+            'string',
+        ]);
+
+        $book = Book::create($data);
+
+        return response()->json([
+            'message' => 'Book created successfully',
+            'book'    => $book->load('category'),
+        ], 201);
+    }
+
+
+    public function index()
+    {
+        $books = Book::with('category')->latest()->get();
+
+        return response()->json([
+            'books' => $books,
+        ], 200);
+    }
+
+    public function show(Book $book)
+    {
+        return response()->json([
+            'book' => $book->load('category'),
+        ], 200);
+    }
+
+    public function update(Request $request, Book $book)
+    {
+        $data = $request->validate([
+            'category_id' => ['sometimes', 'required', 'integer', 'exists:categories,id'],
+            'title'       => ['sometimes', 'required', 'string', 'max:255'],
+            'author'      => ['sometimes', 'required', 'string', 'max:255'],
+            'quantity'    => ['sometimes', 'required', 'integer', 'min:0'],
+            'price'       => ['sometimes', 'required', 'numeric', 'min:0'],
+            'description' => ['nullable', 'string'],
+        ]);
+
+        $book->update($data);
+
+        return response()->json([
+            'message' => 'Book updated successfully',
+            'book'    => $book->load('category'),
+        ], 200);
+    }
+
+    public function destroy(Book $book)
+    {
+        $book->delete();
+
+        return response()->json([
+            'message' => 'Book deleted successfully',
+        ], 200);
+    }
 }

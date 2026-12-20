@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('phone')->unique();
             $table->string('password');
-            $table->string('role')->default('borrower'); // admin
+            $table->string('role')->default('borrower');
             $table->rememberToken();
             $table->timestamps();
         });
