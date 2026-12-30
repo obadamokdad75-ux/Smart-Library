@@ -7,12 +7,17 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    public function index()
-    {
-        return response()->json([
-            'categories' => Category::latest()->get(),
-        ], 200);
-    }
+  public function index(Request $request)
+{
+    $search = trim((string) $request->query('q'));
+
+    $categories = Category::query()
+        ->when($search !== '', fn ($query) => $query->where('name', 'like', "%{$search}%"))
+        ->latest()
+        ->get();
+
+    return response()->json(['categories' => $categories], 200);
+}
 
     public function show(Category $category)
     {

@@ -27,14 +27,20 @@ class BookController extends Controller
     }
 
 
-    public function index()
-    {
-        $books = Book::with('category')->latest()->get();
+   public function index(Request $request)
+{
+    $search = trim((string) $request->query('q'));
 
-        return response()->json([
-            'books' => $books,
-        ], 200);
-    }
+    $books = Book::with('category')
+        ->when($search !== '', fn ($query) => $query->where(fn ($w) => $w
+            ->where('title', 'like', "%{$search}%")
+            ->orWhere('author', 'like', "%{$search}%")
+            ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"))))
+        ->latest()
+        ->get();
+
+    return response()->json(['books' => $books], 200);
+}
 
     public function show(Book $book)
     {
