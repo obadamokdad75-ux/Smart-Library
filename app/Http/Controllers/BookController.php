@@ -10,22 +10,12 @@ class BookController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'category_id' => 'required',
-'integer',
-            'exists:categories,id',
-            'title'       => 'required','string',
-            'max:255',
-            'author'      => 'required',
-            'string',
-            'max:255',
-            'quantity'    => 'required',
-            'integer',
-            'min:0',
-            'price'       => 'required',
-            'numeric',
-            'min:0',
-            'description' => 'nullable',
-            'string',
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'title'       => ['required', 'string', 'max:255'],
+            'author'      => ['required', 'string', 'max:255'],
+            'quantity'    => ['required', 'integer', 'min:0'],
+            'price'       => ['required', 'numeric', 'min:0'],
+            'description' => ['nullable', 'string'],
         ]);
 
         $book = Book::create($data);
