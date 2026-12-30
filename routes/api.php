@@ -21,7 +21,8 @@ Route::post('logout', [UserController::class, 'logout'])->middleware('auth:sanct
 
 
 Route::get('/books', [BookController::class, 'index']);
-Route::get('/books/{book}', [BookController::class, 'show']);
+Route::get('/books/{book}', [BookController::class, 'show'])
+    ->missing(fn () => response()->json(['message' => 'Book not found'], 404));
 
 
 Route::get('/categories', [CategoryController::class, 'index']);
