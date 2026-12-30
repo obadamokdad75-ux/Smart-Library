@@ -5,12 +5,17 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RegisterOtpController;
+use App\Http\Middleware\CheckRegisterOtp;
 
-Route::get('/user', function (Request $request) {
+  Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
-
-Route::post('register', [UserController::class, 'register']);
+Route::post('register', [UserController::class, 'register'])->middleware(\App\Http\Middleware\CheckRegisterOtp::class);
+Route::middleware('throttle:10,1')->group(function () {
+    Route::post('register/send-code', [\App\Http\Controllers\RegisterOtpController::class, 'send']);
+    Route::post('register/verify-code', [\App\Http\Controllers\RegisterOtpController::class, 'verify']);
+});
 Route::post('login', [UserController::class, 'login']);
 Route::post('logout', [UserController::class, 'logout'])->middleware('auth:sanctum');
 
