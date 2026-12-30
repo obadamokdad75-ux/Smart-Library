@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Order;
 
 class OrderController extends Controller
 {
@@ -34,13 +35,10 @@ class OrderController extends Controller
 
             foreach ($data['items'] as $item) {
                 $book = Book::findOrFail($item['book_id']);
-              //  abort_if($book->quantity < $item['quantity'], 422, __('Not enough quantity: :title', ['title' => $book->title]));
-             $done = Book::whereKey($book->id)
-              ->where('quantity', '>=', $item['quantity'])
-             ->decrement('quantity', $item['quantity']);
-            abort_if(! $done, 422, __('Not enough quantity: :title', ['title' => $book->title]));
+             
+             abort_if($book->quantity < $item['quantity'], 422, __('Not enough quantity: :title', ['title' => $book->title]));
 
-         
+
                 $order->items()->create($item + ['unit_price' => $book->price]);
             }
 
@@ -49,4 +47,16 @@ class OrderController extends Controller
 
         return response()->json(['order' => $order->fresh('items.book')], 201);
     }
+    public function updateStatus(Request $request, Order $order)
+{
+    abort_if($order->user_id != $request->user()->id, 403);
+
+    $request->validate(['status' => ['required', 'in:delivered']]);
+
+    abort_if($order->status !== 'shipped', 422, 'Order has not been shipped yet');
+
+    $order->update(['status' => 'delivered']);
+
+    return response()->json(['order' => $order->load('items.book')]);
+}
 }

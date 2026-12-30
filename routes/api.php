@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegisterOtpController;
 use App\Http\Middleware\CheckRegisterOtp;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\AdminOrderController;
 
   Route::get('/user', function (Request $request) {
     return $request->user();
@@ -44,4 +45,10 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders', [OrderController::class, 'index']);
     Route::post('/orders', [OrderController::class, 'store']);
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus']);
+});
+    Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/orders', [AdminOrderController::class, 'index']);
+    Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus']);
+    Route::patch('/orders/{order}/payment', [AdminOrderController::class, 'updatePayment']);
 });
