@@ -27,6 +27,7 @@
             <a class="btn btn-library" href="{{ route('admin.books.index') }}">{{ __('الكتب') }}</a>
             <a class="btn btn-library" href="{{ route('admin.orders.index') }}">{{ __('الطلبيات') }}</a>
             <a class="btn btn-library" href="{{ route('admin.reports') }}">{{ __('التقارير') }}</a>
+            <a class="btn btn-library" href="{{ route('admin.wallets') }}">{{ __('المحافظ') }}</a>
         
     @endauth
     </aside><main class="admin-main">@yield('content')

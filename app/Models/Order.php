@@ -12,6 +12,7 @@ class Order extends Model
         'payment_status',
         'location_info',
         'payment_info',
+        'payment_method',
     ];
 
     public function user()

@@ -75,3 +75,5 @@ Route::middleware('throttle:10,1')->prefix('password')->group(function () {
     Route::post('verify-code', [\App\Http\Controllers\PasswordResetController::class, 'verifyCode']);
     Route::post('reset', [\App\Http\Controllers\PasswordResetController::class, 'reset']);
 });
+
+Route::middleware('auth:sanctum')->get('/wallet', fn (\Illuminate\Http\Request $request) => response()->json(['balance' => $request->user()->wallet]));

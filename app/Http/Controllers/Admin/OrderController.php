@@ -80,6 +80,13 @@ class OrderController extends Controller
 
             $order->update(['status' => $status]);
 
+            // إلغاء طلبية مدفوعة من المحفظة يعيد المبلغ
+            if ($status === 'cancelled' && $order->payment_method === 'wallet') {
+                $total = $order->items->sum(fn ($item) => $item->quantity * $item->unit_price);
+                $order->user()->increment('wallet', $total);
+                $order->update(['payment_status' => 'unpaid']);
+            }
+
             $order->notifications()->create([
                 'user_id' => $order->user_id,
                 'title'   => 'تحديث الطلبية #' . $order->id,
@@ -93,6 +100,10 @@ class OrderController extends Controller
 
     public function payment(Request $request, Order $order)
     {
+        if ($order->payment_method === 'wallet') {
+            return back()->withErrors(['payment' => 'طلبية المحفظة تتحدّث تلقائياً.']);
+        }
+
         $order->update($request->validate(['payment_status' => ['required', 'in:paid,unpaid']]));
 
         return back()->with('success', 'تم تحديث حالة الدفع.');

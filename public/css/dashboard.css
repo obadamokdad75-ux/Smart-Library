@@ -175,3 +175,4 @@ body {
 .admin-main .text-bg-warning { color: #b45309 !important; }
 .admin-main .text-bg-info { color: #0369a1 !important; }
 .admin-main .text-bg-secondary, .admin-main .text-bg-light { color: #475569 !important; }
+.admin-sidebar a[href$="/admin/wallets"]::before { content: "\1F45B"; margin-inline-end: 10px; }

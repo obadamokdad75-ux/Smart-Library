@@ -21,6 +21,7 @@ class OrderController extends Controller
         $data = $request->validate([
             'location_info'       => ['required', 'string'],
             'payment_info'        => ['nullable', 'string'],
+            'payment_method'      => ['nullable', 'in:cash,wallet'],
             'items'               => ['required', 'array', 'min:1'],
             'items.*.book_id'     => ['required', 'integer', 'distinct', 'exists:books,id'],
             'items.*.quantity'    => ['required', 'integer', 'min:1'],
@@ -41,6 +42,19 @@ class OrderController extends Controller
 
                 $order->items()->create($item + ['unit_price' => $book->price]);
             }
+            if (($data['payment_method'] ?? 'cash') === 'wallet') {
+                $total = $order->items()->get()->sum(fn ($item) => $item->quantity * $item->unit_price);
+
+                // الخصم بشرط أن الرصيد يكفي، وإلا تُلغى الطلبية كلها
+                $paid = \App\Models\User::whereKey($request->user()->id)
+                    ->where('wallet', '>=', $total)
+                    ->decrement('wallet', $total);
+
+                abort_if(! $paid, 422, 'Not enough wallet balance');
+
+                $order->update(['payment_method' => 'wallet', 'payment_status' => 'paid']);
+            }
+
             foreach (\App\Models\User::where('role', 'admin')->get() as $admin) {
             $order->notifications()->create([
            'user_id' => $admin->id,

@@ -97,5 +97,10 @@
  "نظرة سريعة على مكتبتك.": "A quick look at your library.",
  "إدارة الكتب والطلبيات من مكان واحد.": "Manage books and orders in one place.",
  "كل الحالات": "All statuses",
- "كل حالات الدفع": "All payment states"
+ "كل حالات الدفع": "All payment states",
+ "المحافظ": "Wallets",
+ "الرصيد": "Balance",
+ "شحن": "Top up",
+ "تم شحن المحفظة.": "Wallet topped up.",
+ "طلبية المحفظة تتحدّث تلقائياً.": "Wallet orders update automatically."
 }
