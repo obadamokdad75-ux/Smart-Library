@@ -22,7 +22,7 @@ class CategoryController extends Controller
     public function show(Category $category)
     {
         return response()->json([
-            'category' => $category->load('books'),
+            'category' => $category->load(['books' => fn ($query) => $query->where('quantity', '>', 0)]),
         ], 200);
     }
 
