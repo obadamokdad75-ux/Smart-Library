@@ -16,7 +16,7 @@
     </style>
     <link href="{{ asset('css/dashboard.css') }}" rel="stylesheet">
 </head>
-<body>
+<body><div class="admin-shell"><aside class="admin-sidebar"><div class="admin-brand">Smart Library</div>
     <div class="container pt-3 text-end">
         <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.lang', app()->getLocale() === 'ar' ? 'en' : 'ar') }}">{{ app()->getLocale() === 'ar' ? 'English' : 'العربية' }}</a>
     </div>
@@ -27,8 +27,8 @@
             <a class="btn btn-library" href="{{ route('admin.books.index') }}">{{ __('الكتب') }}</a>
             <a class="btn btn-library" href="{{ route('admin.orders.index') }}">{{ __('الطلبيات') }}</a>
             <a class="btn btn-library" href="{{ route('admin.reports') }}">{{ __('التقارير') }}</a>
-        </nav>
+        
     @endauth
-    @yield('content')
-</body>
+    </aside><main class="admin-main">@yield('content')
+</main></div></body>
 </html>
