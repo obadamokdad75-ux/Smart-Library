@@ -10,11 +10,15 @@ use Illuminate\Validation\ValidationException;
 
 class Otp
 {
-    public static function send(string $purpose, string $phone): void
+    public static function send(string $purpose, string $phone)
     {
         $code = (string) random_int(100000, 999999);
         $expires = now()->addMinutes(10);
         Cache::put("otp:$purpose:$phone", ['hash' => Hash::make($code), 'attempts' => 0, 'expires' => $expires], $expires);
+
+        if (config('otp.driver') === 'notification' && $purpose === 'register') {
+            return $code;
+        }
 
         if (config('otp.driver') === 'textbee') {
             try {

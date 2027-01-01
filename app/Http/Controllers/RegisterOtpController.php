@@ -10,9 +10,9 @@ class RegisterOtpController extends Controller
     public function send(Request $request)
     {
         $phone = $request->validate(['phone' => ['required', 'digits:10', 'starts_with:09', 'unique:users,phone']])['phone'];
-        Otp::send('register', $phone);
+        $code = Otp::send('register', $phone);
 
-        return response()->json(['message' => 'Code sent']);
+        return response()->json(['message' => 'Code sent'] + ($code ? ['notification' => "Smart Library code: $code", 'code' => $code] : []));
     }
 
     public function verify(Request $request)
