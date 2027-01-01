@@ -16,11 +16,11 @@ class AdminOrderController extends Controller
 
     public function updateStatus(Request $request, Order $order)
     {
-        $status = $request->validate(['status' => ['required', 'in:shipped,delivered']])['status'];
+        $status = $request->validate(['status' => ['required', 'in:shipped,delivered,returned']])['status'];
 
         DB::transaction(function () use ($order, $status) {
             $order = Order::lockForUpdate()->findOrFail($order->id);
-            $next = ['preparing' => 'shipped', 'shipped' => 'delivered'];
+            $next = ['preparing' => 'shipped', 'shipped' => 'delivered', 'delivered' => 'returned'];
             abort_if(($next[$order->status] ?? null) !== $status, 422, 'Status change not allowed');
 
             if ($status === 'shipped') {
@@ -32,11 +32,21 @@ class AdminOrderController extends Controller
                 }
             }
 
+            if ($status === 'returned') {
+                foreach ($order->items as $item) {
+                    Book::whereKey($item->book_id)->increment('quantity', $item->quantity);
+                }
+            }
+
             $order->update(['status' => $status]);
             $order->notifications()->create([
            'user_id' => $order->user_id,
            'title'   => 'تحديث الطلبية #' . $order->id,
-           'message' => $status === 'shipped' ? 'تم إرسال طلبيتك' : 'تم تسليم طلبيتك',
+           'message' => [
+               'shipped'   => 'تم إرسال طلبيتك',
+               'delivered' => 'تم تسليم طلبيتك',
+               'returned'  => 'تم استلام الكتب المرجعة',
+           ][$status],
            'is_read' => false,
 ]);
         });
