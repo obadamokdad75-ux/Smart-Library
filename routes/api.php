@@ -64,3 +64,8 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin/reports')->group(fun
     Route::get('/orders', [\App\Http\Controllers\ReportController::class, 'orders']);
     Route::get('/books', [\App\Http\Controllers\ReportController::class, 'books']);
 });
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'show']);
+    Route::post('/profile', [\App\Http\Controllers\ProfileController::class, 'update']);
+});
