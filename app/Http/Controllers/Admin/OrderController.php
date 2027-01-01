@@ -26,10 +26,16 @@ class OrderController extends Controller
         'shipped'   => ['delivered'],
     ];
 
-    public function index()
+    public function index(Request $request)
     {
         return view('admin.orders.index', [
-            'orders'   => Order::with('user')->latest()->paginate(10),
+            'orders'   => Order::with('user')
+                ->when($request->query('status'), fn ($q, $status) => $q->where('status', $status))
+                ->when($request->query('payment'), fn ($q, $payment) => $q->where('payment_status', $payment))
+                ->when($request->query('date'), fn ($q, $date) => $q->whereDate('created_at', $date))
+                ->latest()
+                ->paginate(10)
+                ->withQueryString(),
             'statuses' => self::STATUSES,
         ]);
     }

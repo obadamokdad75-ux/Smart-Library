@@ -161,3 +161,17 @@ body {
 .login-screen .btn-library { background: #0f766e; border-color: #0f766e; }
 @media (max-width: 768px) { .login-cover { display: none; } }
 .login-screen .btn-library { background: #0f766e !important; border-color: #0f766e !important; }
+
+.admin-main .btn-library, .admin-main .btn-library:focus { background: #0f766e !important; border-color: #0f766e !important; color: #fff !important; }
+.admin-main .btn-library:hover { background: #115e59 !important; }
+.admin-main h1.h4 { background: linear-gradient(120deg, #0f766e, #1e3a5f); color: #fff; padding: 22px 28px; border-radius: 16px; margin-top: 24px; }
+.admin-main .table td, .admin-main .table th { padding: 16px 12px; }
+.admin-main .table thead th { background: #e6f4f1; color: #0f766e; }
+.admin-main .badge { font-size: .85rem; padding: 8px 14px; }
+
+.admin-main .badge { background: transparent !important; padding: 0; font-size: 1rem; }
+.admin-main .text-bg-success { color: #15803d !important; }
+.admin-main .text-bg-danger { color: #b91c1c !important; }
+.admin-main .text-bg-warning { color: #b45309 !important; }
+.admin-main .text-bg-info { color: #0369a1 !important; }
+.admin-main .text-bg-secondary, .admin-main .text-bg-light { color: #475569 !important; }
