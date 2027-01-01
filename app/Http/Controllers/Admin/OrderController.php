@@ -15,7 +15,7 @@ class OrderController extends Controller
         'preparing' => 'قيد التحضير',
         'shipped'   => 'تم الإرسال',
         'delivered' => 'مستلمة',
-         'delivered' => 'مرجعة',
+         'returned'  => 'مرجعة',
         'cancelled' => 'ملغاة',
     ];
 
@@ -54,7 +54,7 @@ class OrderController extends Controller
                 throw ValidationException::withMessages(['status' => 'لا يمكن الانتقال إلى هذه الحالة.']);
             }
 
-          /*  if ($status === 'shipped') {
+          if ($status === 'shipped') {
                 foreach ($order->items as $item) {
                     // الإنقاص بيتم فقط إذا الكمية كافية، وأي فشل بيلغي كل العملية
                     $done = Book::whereKey($item->book_id)
@@ -65,8 +65,8 @@ class OrderController extends Controller
                         throw ValidationException::withMessages(['status' => "الكمية غير كافية: {$item->book->title}"]);
                     }
                 }
-            }*/
-         if (in_array($status, ['cancelled', 'returned'], true)) {
+            }
+         if ($status === 'returned') {
         foreach ($order->items as $item) {
         Book::whereKey($item->book_id)->increment('quantity', $item->quantity);
             }
