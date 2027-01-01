@@ -69,3 +69,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'show']);
     Route::post('/profile', [\App\Http\Controllers\ProfileController::class, 'update']);
 });
+
+Route::middleware('throttle:10,1')->prefix('password')->group(function () {
+    Route::post('send-code', [\App\Http\Controllers\PasswordResetController::class, 'sendCode']);
+    Route::post('verify-code', [\App\Http\Controllers\PasswordResetController::class, 'verifyCode']);
+    Route::post('reset', [\App\Http\Controllers\PasswordResetController::class, 'reset']);
+});
