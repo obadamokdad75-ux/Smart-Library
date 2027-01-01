@@ -90,5 +90,9 @@
  "لا يمكن الانتقال إلى هذه الحالة.": "This status change is not allowed.",
  "الكمية غير كافية:": "Not enough quantity:",
  "تم تحديث حالة الطلبية.": "Order status updated.",
- "تم تحديث حالة الدفع.": "Payment status updated."
+ "تم تحديث حالة الدفع.": "Payment status updated.",
+ "المستعيرون": "Borrowers",
+ "آخر الطلبيات": "Latest orders",
+ "كتب قاربت على النفاد": "Low stock books",
+ "نظرة سريعة على مكتبتك.": "A quick look at your library."
 }

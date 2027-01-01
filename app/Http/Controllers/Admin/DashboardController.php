@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Book;
+use App\Models\Category;
+use App\Models\Order;
+use App\Models\User;
+
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        return view('admin.dashboard', [
+            'stats' => [
+                'الكتب' => Book::count(),
+                'التصنيفات' => Category::count(),
+                'المستعيرون' => User::where('role', '!=', 'admin')->count(),
+                'الطلبيات' => Order::count(),
+                'قيد التحضير' => Order::where('status', 'preparing')->count(),
+                'غير مدفوع' => Order::where('payment_status', 'unpaid')->count(),
+            ],
+            'orders' => Order::with('user')->latest()->take(5)->get(),
+            'lowStock' => Book::where('quantity', '<=', 2)->orderBy('quantity')->take(5)->get(),
+            'statuses' => OrderController::STATUSES,
+        ]);
+    }
+}

@@ -140,3 +140,14 @@ body {
     padding: 16px;
   }
 }
+
+/* home page */
+.hero { background: linear-gradient(120deg, #0f766e, #1e3a5f); color: #fff; border-radius: 20px; padding: 32px; }
+.hero .btn { border-radius: 10px; font-weight: 600; }
+.stat { display: flex; align-items: center; gap: 14px; }
+.stat-icon { width: 52px; height: 52px; border-radius: 14px; background: #e6f4f1; display: grid; place-items: center; font-size: 24px; }
+.admin-sidebar a[href$="/admin"]::before { content: "\1F3E0"; margin-inline-end: 10px; }
+.admin-sidebar a[href$="/admin/categories"]::before { content: "\1F3F7"; margin-inline-end: 10px; }
+.admin-sidebar a[href$="/admin/books"]::before { content: "\1F4DA"; margin-inline-end: 10px; }
+.admin-sidebar a[href$="/admin/orders"]::before { content: "\1F9FE"; margin-inline-end: 10px; }
+.admin-sidebar a[href$="/admin/reports"]::before { content: "\1F4CA"; margin-inline-end: 10px; }
