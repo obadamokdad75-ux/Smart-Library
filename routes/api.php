@@ -52,3 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus']);
     Route::patch('/orders/{order}/payment', [AdminOrderController::class, 'updatePayment']);
 });
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index']);
+    Route::patch('/notifications/{notification}', [\App\Http\Controllers\NotificationController::class, 'read']);
+});

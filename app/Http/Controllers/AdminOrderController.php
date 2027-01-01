@@ -33,6 +33,12 @@ class AdminOrderController extends Controller
             }
 
             $order->update(['status' => $status]);
+            $order->notifications()->create([
+           'user_id' => $order->user_id,
+           'title'   => 'تحديث الطلبية #' . $order->id,
+           'message' => $status === 'shipped' ? 'تم إرسال طلبيتك' : 'تم تسليم طلبيتك',
+           'is_read' => false,
+]);
         });
 
         return response()->json(['order' => $order->fresh('items.book')]);

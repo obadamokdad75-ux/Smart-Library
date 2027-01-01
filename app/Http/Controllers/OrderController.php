@@ -35,13 +35,20 @@ class OrderController extends Controller
 
             foreach ($data['items'] as $item) {
                 $book = Book::findOrFail($item['book_id']);
-             
+
              abort_if($book->quantity < $item['quantity'], 422, __('Not enough quantity: :title', ['title' => $book->title]));
 
 
                 $order->items()->create($item + ['unit_price' => $book->price]);
             }
-
+            foreach (\App\Models\User::where('role', 'admin')->get() as $admin) {
+            $order->notifications()->create([
+           'user_id' => $admin->id,
+           'title'   => 'طلب استعارة جديد #' . $order->id,
+          'message' => 'من: ' . $request->user()->name,
+          'is_read' => false,
+    ]);
+}
             return $order;
         });
 
