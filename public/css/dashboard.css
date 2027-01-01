@@ -151,3 +151,13 @@ body {
 .admin-sidebar a[href$="/admin/books"]::before { content: "\1F4DA"; margin-inline-end: 10px; }
 .admin-sidebar a[href$="/admin/orders"]::before { content: "\1F9FE"; margin-inline-end: 10px; }
 .admin-sidebar a[href$="/admin/reports"]::before { content: "\1F4CA"; margin-inline-end: 10px; }
+
+/* login page */
+.login-screen { position: fixed; inset: 0; z-index: 100; display: flex; background: #eef2f7; overflow: auto; }
+.login-cover { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; color: #fff; background: linear-gradient(150deg, #0f766e, #1e3a5f 60%, #111827); }
+.login-cover h2 { font-size: 2.6rem; font-weight: 800; }
+.login-logo { font-size: 72px; margin-bottom: 12px; }
+.login-side { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-screen .btn-library { background: #0f766e; border-color: #0f766e; }
+@media (max-width: 768px) { .login-cover { display: none; } }
+.login-screen .btn-library { background: #0f766e !important; border-color: #0f766e !important; }
