@@ -1,0 +1,44 @@
+@extends('admin.layout')
+@section('title', 'الكتب')
+@section('content')
+<main class="container pb-5">
+    <div class="d-flex justify-content-between mb-3">
+        <h1 class="h4">الكتب</h1>
+        <a class="btn btn-library" href="{{ route('admin.books.create') }}">إضافة كتاب</a>
+    </div>
+    @include('admin.messages')
+
+    <form class="row g-2 mb-4" autocomplete="off">
+        <div class="col-md-6"><input name="q" value="{{ request('q') }}" class="form-control" placeholder="ابحث بالعنوان أو المؤلف" aria-label="بحث"></div>
+        <div class="col-md-4">
+            <select name="category" class="form-select" aria-label="التصنيف">
+                <option value="">كل التصنيفات</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" @selected(request('category') == $category->id)>{{ $category->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-2"><button class="btn btn-outline-secondary w-100">بحث</button></div>
+    </form>
+
+    <div class="book-card p-3 table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>العنوان</th><th>المؤلف</th><th>التصنيف</th><th>الكمية</th><th>السعر</th></tr></thead>
+            <tbody>
+            @forelse ($books as $book)
+                <tr>
+                    <td><a class="btn btn-sm btn-library" href="{{ route('admin.books.show', $book) }}">{{ $book->title }}</a></td>
+                    <td>{{ $book->author }}</td>
+                    <td>{{ $book->category?->name }}</td>
+                    <td>{{ $book->quantity }}</td>
+                    <td>{{ $book->price }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="5" class="text-secondary">لا توجد كتب مطابقة.</td></tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-4">{{ $books->links('pagination::bootstrap-5') }}</div>
+</main>
+@endsection
