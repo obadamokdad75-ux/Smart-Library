@@ -14,6 +14,7 @@
         .form-control:focus, .form-select:focus, .form-check-input:focus { border-color: #dee2e6; box-shadow: none; }
         .btn:focus, .btn:active { box-shadow: none !important; }
     </style>
+    <link href="{{ asset('css/dashboard.css') }}" rel="stylesheet">
 </head>
 <body>
     <div class="container pt-3 text-end">
