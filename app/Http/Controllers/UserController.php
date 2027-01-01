@@ -22,10 +22,11 @@ class UserController extends Controller
             'phone' => $request->phone,
             'password' => Hash::make($request->password),
         ]);
-        return response()->json([
-            'massage' => 'User registered successfully',
-            'User' => $user
-        ], 201);
+       return response()->json([
+    'massage' => 'User registered successfully',
+    'User'    => $user,
+    'Token'   => $user->createToken('auth_Token')->plainTextToken,
+], 201);
     }
 
 
