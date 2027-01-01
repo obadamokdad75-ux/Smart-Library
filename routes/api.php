@@ -56,3 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index']);
     Route::patch('/notifications/{notification}', [\App\Http\Controllers\NotificationController::class, 'read']);
 });
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/favorites', [\App\Http\Controllers\FavoriteController::class, 'index']);
+    Route::post('/favorites/{book}', [\App\Http\Controllers\FavoriteController::class, 'toggle']);
+});
