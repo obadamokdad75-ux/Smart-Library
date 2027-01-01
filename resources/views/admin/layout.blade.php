@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') | المكتبة</title>
-    <link href="{{ asset('css/bootstrap.rtl.min.css') }}" rel="stylesheet">
+    <title>@yield('title') | {{ __('المكتبة') }}</title>
+    <link href="{{ asset(app()->getLocale() === 'ar' ? 'css/bootstrap.rtl.min.css' : 'css/bootstrap.min.css') }}" rel="stylesheet">
     <style>
         body { background: #f8fafc; }
         .btn-library { background: #0284c7; border-color: #0284c7; color: #fff; }
@@ -16,13 +16,16 @@
     </style>
 </head>
 <body>
+    <div class="container pt-3 text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.lang', app()->getLocale() === 'ar' ? 'en' : 'ar') }}">{{ app()->getLocale() === 'ar' ? 'English' : 'العربية' }}</a>
+    </div>
     @auth
         <nav class="container d-flex gap-3 py-3">
-            <a class="btn btn-library" href="{{ route('admin.dashboard') }}">الرئيسية</a>
-            <a class="btn btn-library" href="{{ route('admin.categories.index') }}">التصنيفات</a>
-            <a class="btn btn-library" href="{{ route('admin.books.index') }}">الكتب</a>
-            <a class="btn btn-library" href="{{ route('admin.orders.index') }}">الطلبيات</a>
-            <a class="btn btn-library" href="{{ route('admin.reports') }}">التقارير</a>
+            <a class="btn btn-library" href="{{ route('admin.dashboard') }}">{{ __('الرئيسية') }}</a>
+            <a class="btn btn-library" href="{{ route('admin.categories.index') }}">{{ __('التصنيفات') }}</a>
+            <a class="btn btn-library" href="{{ route('admin.books.index') }}">{{ __('الكتب') }}</a>
+            <a class="btn btn-library" href="{{ route('admin.orders.index') }}">{{ __('الطلبيات') }}</a>
+            <a class="btn btn-library" href="{{ route('admin.reports') }}">{{ __('التقارير') }}</a>
         </nav>
     @endauth
     @yield('content')

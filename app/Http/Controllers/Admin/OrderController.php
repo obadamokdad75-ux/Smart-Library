@@ -62,7 +62,7 @@ class OrderController extends Controller
                         ->decrement('quantity', $item->quantity);
 
                     if (! $done) {
-                        throw ValidationException::withMessages(['status' => "الكمية غير كافية: {$item->book->title}"]);
+                        throw ValidationException::withMessages(['status' => __('الكمية غير كافية:') . ' ' . $item->book->title]);
                     }
                 }
             }

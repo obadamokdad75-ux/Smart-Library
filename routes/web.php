@@ -9,6 +9,12 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/admin');
 
 Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('lang/{locale}', function (string $locale) {
+        session(['locale' => $locale === 'en' ? 'en' : 'ar']);
+
+        return back();
+    })->name('lang');
+
     Route::middleware('guest')->group(function () {
         Route::get('login', [AuthController::class, 'showLogin'])->name('login');
         Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1');

@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
+
         $middleware->alias([
             'admin' => EnsureAdmin::class,
             'web.admin' => \App\Http\Middleware\EnsureWebAdmin::class,
