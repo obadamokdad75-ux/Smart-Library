@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
@@ -16,7 +17,13 @@ class BookController extends Controller
             'quantity'    => ['required', 'integer', 'min:0'],
             'price'       => ['required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
+            'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
+
+        if ($request->hasFile('cover_image')) {
+            $data['cover_image'] = $request->file('cover_image')
+                ->store('books', 'public');
+        }
 
         $book = Book::create($data);
 
@@ -26,21 +33,20 @@ class BookController extends Controller
         ], 201);
     }
 
+    public function index(Request $request)
+    {
+        $search = trim((string) $request->query('q'));
 
-   public function index(Request $request)
-{
-    $search = trim((string) $request->query('q'));
+        $books = Book::with('category')
+            ->when($search !== '', fn ($query) => $query->where(fn ($w) => $w
+                ->where('title', 'like', "%{$search}%")
+                ->orWhere('author', 'like', "%{$search}%")
+                ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"))))
+            ->latest()
+            ->get();
 
-    $books = Book::with('category')
-        ->when($search !== '', fn ($query) => $query->where(fn ($w) => $w
-            ->where('title', 'like', "%{$search}%")
-            ->orWhere('author', 'like', "%{$search}%")
-            ->orWhereHas('category', fn ($c) => $c->where('name', 'like', "%{$search}%"))))
-        ->latest()
-        ->get();
-
-    return response()->json(['books' => $books], 200);
-}
+        return response()->json(['books' => $books], 200);
+    }
 
     public function show(Book $book)
     {
@@ -58,7 +64,17 @@ class BookController extends Controller
             'quantity'    => ['sometimes', 'required', 'integer', 'min:0'],
             'price'       => ['sometimes', 'required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
+            'cover_image' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
+
+        if ($request->hasFile('cover_image')) {
+            if ($book->cover_image) {
+                Storage::disk('public')->delete($book->cover_image);
+            }
+
+            $data['cover_image'] = $request->file('cover_image')
+                ->store('books', 'public');
+        }
 
         $book->update($data);
 
@@ -70,6 +86,10 @@ class BookController extends Controller
 
     public function destroy(Book $book)
     {
+        if ($book->cover_image) {
+            Storage::disk('public')->delete($book->cover_image);
+        }
+
         $book->delete();
 
         return response()->json([
