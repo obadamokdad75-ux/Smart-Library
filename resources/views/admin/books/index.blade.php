@@ -47,7 +47,7 @@
             </thead>
             <tbody>
                 @forelse ($books as $book)
-                    <tr>
+                    <tr data-href="{{ route('admin.books.show', $book) }}">
                         <td>
                             @if ($book->cover_image)
                                 <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="stock-cover">

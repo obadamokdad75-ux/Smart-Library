@@ -26,7 +26,7 @@
                 </thead>
                 <tbody>
                 @forelse ($users as $user)
-                    <tr>
+                    <tr data-href="{{ route('admin.wallets.history', $user) }}">
                         <td>
                             <div class="d-flex align-items-center gap-2">
                                 <span class="avatar">{{ mb_substr($user->name, 0, 1) }}</span>

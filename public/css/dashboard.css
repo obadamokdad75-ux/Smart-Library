@@ -186,3 +186,6 @@ body { font-size: .9375rem; }
 .sub-title { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .875rem; font-weight: 600; color: var(--muted); }
 .card-actions { display: flex; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--line); }
 .card-pad > .info-list:first-child > div:first-child { border-top: 0; padding-top: 0; }
+/* clickable rows */
+tr[data-href] { cursor: pointer; }
+tr[data-href]:hover > * { --bs-table-bg-state: var(--bg); }

@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') | {{ __('المكتبة') }}</title>
     <link href="{{ asset($ar ? 'css/bootstrap.rtl.min.css' : 'css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/dashboard.css') }}?v=5" rel="stylesheet">
+    <link href="{{ asset('css/dashboard.css') }}?v=6" rel="stylesheet">
 </head>
 <body>
 <div class="admin-shell">
@@ -67,5 +67,16 @@
         @yield('content')
     </div>
 </div>
+<script>
+    // كبسة بأي مكان بالسطر بتفتح تفاصيله، إلا على الأزرار والحقول
+    document.addEventListener('click', function (event) {
+        const row = event.target.closest('tr[data-href]');
+
+        if (! row || event.target.closest('a, button, input, select, textarea, label, form') || String(window.getSelection())) return;
+
+        if (event.ctrlKey || event.metaKey) window.open(row.dataset.href, '_blank');
+        else window.location.href = row.dataset.href;
+    });
+</script>
 </body>
 </html>

@@ -52,7 +52,7 @@
                     <table class="table align-middle mb-0">
                         <thead><tr><th>{{ __('رقم') }}</th><th>{{ __('المستعير') }}</th><th>{{ __('المبلغ') }}</th><th>{{ __('الحالة') }}</th></tr></thead>
                         @forelse ($orders as $order)
-                            <tr>
+                            <tr data-href="{{ route('admin.orders.show', $order) }}">
                                 <td><a href="{{ route('admin.orders.show', $order) }}">#{{ $order->id }}</a></td>
                                 <td>{{ $order->user?->name }}</td>
                                 <td class="text-nowrap">{{ number_format($order->items->sum(fn ($item) => $item->quantity * $item->unit_price)) }} {{ __('ل.س') }}</td>

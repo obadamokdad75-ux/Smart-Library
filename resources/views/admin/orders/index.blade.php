@@ -55,7 +55,7 @@
             </thead>
             <tbody>
             @forelse ($orders as $order)
-                <tr>
+                <tr data-href="{{ route('admin.orders.show', $order) }}">
                     <td class="fw-semibold">#{{ $order->id }}</td>
                     <td>{{ $order->user?->name }}</td>
                     <td class="text-nowrap">{{ $order->created_at->format('Y-m-d') }}</td>
