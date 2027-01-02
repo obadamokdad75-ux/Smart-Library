@@ -80,12 +80,44 @@ class OrderController extends Controller
     {
         abort_if($order->user_id != $request->user()->id, 403);
 
-        $request->validate(['status' => ['required', 'in:delivered']]);
+        $status = $request->validate(['status' => ['required', 'in:delivered,cancelled']])['status'];
 
-        abort_if($order->status !== 'shipped', 422, 'Order has not been shipped yet');
+        DB::transaction(function () use ($request, $order, $status) {
+            $order = Order::lockForUpdate()->findOrFail($order->id);
 
-        $order->update(['status' => 'delivered']);
+            if ($status === 'delivered') {
+                abort_if($order->status !== 'shipped', 422, 'Order has not been shipped yet');
+                $order->update(['status' => 'delivered']);
 
-        return response()->json(['order' => $order->load('items.book')]);
+                return;
+            }
+
+            // الإلغاء مسموح فقط قبل الإرسال
+            abort_if($order->status !== 'preparing', 422, 'Only orders being prepared can be cancelled');
+
+            foreach ($order->items as $item) {
+                Book::whereKey($item->book_id)->increment('quantity', $item->quantity);
+            }
+
+            $order->update(['status' => 'cancelled']);
+
+            if ($order->payment_method === 'wallet') {
+                $total = $order->items->sum(fn ($item) => $item->quantity * $item->unit_price);
+                $request->user()->newQuery()->whereKey($order->user_id)->increment('wallet', $total);
+                \App\Models\WalletTransaction::record($order->user_id, 'refund', $total, $order->id, $order->user_id);
+                $order->update(['payment_status' => 'unpaid']);
+            }
+
+            foreach (User::where('role', 'admin')->get() as $admin) {
+                $order->notifications()->create([
+                    'user_id' => $admin->id,
+                    'title'   => 'إلغاء طلبية #' . $order->id,
+                    'message' => 'ألغاها: ' . $request->user()->name,
+                    'is_read' => false,
+                ]);
+            }
+        });
+
+        return response()->json(['order' => $order->fresh('items.book')]);
     }
 }
