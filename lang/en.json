@@ -126,5 +126,7 @@
  "الرصيد": "Balance",
  "شحن": "Top up",
  "تم شحن المحفظة.": "Wallet topped up.",
- "طلبية المحفظة تتحدّث تلقائياً.": "Wallet orders update automatically."
+ "طلبية المحفظة تتحدّث تلقائياً.": "Wallet orders update automatically.",
+ "لا يمكن تسجيل طلبية ملغاة كمدفوعة.": "A cancelled order cannot be marked as paid.",
+ "تم تنفيذ هذا الشحن من قبل.": "This top-up was already applied."
 }

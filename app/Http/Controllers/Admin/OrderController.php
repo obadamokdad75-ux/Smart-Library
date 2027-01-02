@@ -91,7 +91,13 @@ if (in_array($status, ['returned', 'cancelled'], true)) {
             return back()->withErrors(['payment' => 'طلبية المحفظة تتحدّث تلقائياً.']);
         }
 
-        $order->update($request->validate(['payment_status' => ['required', 'in:paid,unpaid']]));
+        $data = $request->validate(['payment_status' => ['required', 'in:paid,unpaid']]);
+
+        if ($order->status === 'cancelled' && $data['payment_status'] === 'paid') {
+            return back()->withErrors(['payment' => 'لا يمكن تسجيل طلبية ملغاة كمدفوعة.']);
+        }
+
+        $order->update($data);
 
         return back()->with('success', 'تم تحديث حالة الدفع.');
     }

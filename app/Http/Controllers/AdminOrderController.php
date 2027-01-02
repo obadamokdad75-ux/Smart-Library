@@ -51,7 +51,11 @@ class AdminOrderController extends Controller
     {
         abort_if($order->payment_method === 'wallet', 422, 'Wallet orders are updated automatically');
 
-        $order->update($request->validate(['payment_status' => ['required', 'in:paid,unpaid']]));
+        $data = $request->validate(['payment_status' => ['required', 'in:paid,unpaid']]);
+
+        abort_if($order->status === 'cancelled' && $data['payment_status'] === 'paid', 422, 'A cancelled order cannot be marked as paid');
+
+        $order->update($data);
 
         return response()->json(['order' => $order]);
     }

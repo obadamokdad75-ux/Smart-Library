@@ -41,6 +41,7 @@
                             <form method="POST" action="{{ route('admin.wallets.charge', $user) }}" class="charge-form"
                                   onsubmit="if (! confirm(@js(($ar ? 'تأكيد شحن محفظة ' : 'Confirm top-up for ') . $user->name . ': ') + this.amount.value)) return false; this.querySelector('button').disabled = true;">
                                 @csrf
+                                <input type="hidden" name="token" value="{{ \Illuminate\Support\Str::uuid() }}">
                                 <input type="number" name="amount" min="1" class="form-control" placeholder="{{ __('المبلغ') }}" aria-label="{{ __('المبلغ') }}" required>
                                 <button class="btn btn-library text-nowrap">{{ __('شحن') }}</button>
                             </form>

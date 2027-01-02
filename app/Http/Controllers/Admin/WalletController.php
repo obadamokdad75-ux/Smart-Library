@@ -25,7 +25,15 @@ class WalletController extends Controller
 
     public function charge(Request $request, User $user)
     {
-        $data = $request->validate(['amount' => ['required', 'numeric', 'min:1', 'max:10000000']]);
+        $data = $request->validate([
+            'amount' => ['required', 'numeric', 'min:1', 'max:10000000'],
+            'token'  => ['required', 'uuid'],
+        ]);
+
+        // كل فورم بينفّذ شحن مرة وحدة، حتى لو انبعت مرتين
+        if (! \Illuminate\Support\Facades\Cache::add('topup:' . $data['token'], true, now()->addDay())) {
+            return back()->withErrors(['amount' => 'تم تنفيذ هذا الشحن من قبل.']);
+        }
 
         \Illuminate\Support\Facades\DB::transaction(function () use ($user, $data) {
             $user->increment('wallet', $data['amount']);
