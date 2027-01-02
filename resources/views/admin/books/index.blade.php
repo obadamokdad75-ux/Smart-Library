@@ -3,14 +3,18 @@
 
 @section('content')
 <div class="container pb-5">
-    <div class="d-flex justify-content-between mb-3">
-        <h1 class="h4">{{ __('الكتب') }}</h1>
+    <div class="page-head">
+        <div>
+            <h1>{{ __('الكتب') }}</h1>
+            <p>{{ app()->getLocale() === 'ar' ? 'عدد النتائج:' : 'Results:' }} {{ $books->total() }}</p>
+        </div>
         <a class="btn btn-library" href="{{ route('admin.books.create') }}">+ {{ __('إضافة كتاب') }}</a>
     </div>
 
     @include('admin.messages')
 
-    <form class="book-card p-3 row g-2 mb-3 mx-0" autocomplete="off">
+    <div class="book-card dash-card">
+    <form class="toolbar row g-2 mx-0" autocomplete="off">
         <div class="col-md-6">
             <input name="q" value="{{ request('q') }}" class="form-control" placeholder="{{ __('ابحث بالعنوان أو المؤلف') }}" aria-label="{{ __('بحث') }}">
         </div>
@@ -27,7 +31,7 @@
         </div>
     </form>
 
-    <div class="book-card p-3 table-responsive">
+    <div class="table-responsive">
         <table class="table align-middle mb-0">
             <thead>
                 <tr>
@@ -46,9 +50,9 @@
                     <tr>
                         <td>
                             @if ($book->cover_image)
-                                <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" style="width: 55px; height: 75px; object-fit: cover; border-radius: 6px;">
+                                <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="stock-cover">
                             @else
-                                <div class="d-flex align-items-center justify-content-center bg-light text-secondary" style="width: 55px; height: 75px; border-radius: 6px; font-size: 11px;">{{ __('لا توجد صورة') }}</div>
+                                <span class="stock-cover cover-empty" title="{{ __('لا توجد صورة') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a2 2 0 012 2 2 2 0 012-2h6v15h-6a2 2 0 00-2 2 2 2 0 00-2-2H4zM12 6v15"/></svg></span>
                             @endif
                         </td>
                         <td><a class="book-title" href="{{ route('admin.books.show', $book) }}">{{ $book->title }}</a></td>
@@ -78,6 +82,7 @@
                 @endforelse
             </tbody>
         </table>
+    </div>
     </div>
 
     <div class="mt-4">{{ $books->links('pagination::bootstrap-5') }}</div>

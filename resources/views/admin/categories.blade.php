@@ -3,17 +3,23 @@
 
 @section('content')
 <div class="container pb-5">
-    <h1 class="h4 mb-3">{{ __('التصنيفات') }}</h1>
+    <div class="page-head">
+        <div>
+            <h1>{{ __('التصنيفات') }}</h1>
+            <p>{{ app()->getLocale() === 'ar' ? 'عدد التصنيفات:' : 'Categories:' }} {{ $categories->count() }}</p>
+        </div>
+    </div>
 
     @include('admin.messages')
 
-    <form method="POST" action="{{ route('admin.categories.store') }}" class="book-card p-3 d-flex gap-2 mb-3">
+    <div class="book-card dash-card">
+    <form method="POST" action="{{ route('admin.categories.store') }}" class="toolbar d-flex gap-2">
         @csrf
         <input name="name" class="form-control" placeholder="{{ __('اسم التصنيف الجديد') }}" aria-label="{{ __('اسم التصنيف الجديد') }}" required maxlength="255">
         <button class="btn btn-library text-nowrap">+ {{ __('إضافة') }}</button>
     </form>
 
-    <div class="book-card p-3 table-responsive">
+    <div class="table-responsive">
         <table class="table align-middle mb-0">
             <thead>
                 <tr>
@@ -28,9 +34,9 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>
-                            <input form="edit-{{ $category->id }}" name="name" value="{{ $category->name }}" class="form-control" aria-label="{{ __('اسم التصنيف') }}" required maxlength="255">
+                            <input form="edit-{{ $category->id }}" name="name" value="{{ $category->name }}" class="form-control cat-input" aria-label="{{ __('اسم التصنيف') }}" required maxlength="255">
                         </td>
-                        <td>{{ $category->books_count }}</td>
+                        <td><a class="count-pill" href="{{ route('admin.books.index', ['category' => $category->id]) }}">{{ $category->books_count }}</a></td>
                         <td>
                             <div class="d-flex gap-2">
                                 <form id="edit-{{ $category->id }}" method="POST" action="{{ route('admin.categories.update', $category) }}">
@@ -54,5 +60,7 @@
             </tbody>
         </table>
     </div>
+    </div>
+    <p class="small text-secondary mt-2">{{ app()->getLocale() === 'ar' ? 'التصنيف اللي فيه كتب ما بينحذف.' : 'A category that has books cannot be deleted.' }}</p>
 </div>
 @endsection

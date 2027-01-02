@@ -3,9 +3,15 @@
 
 @section('content')
 <div class="container pb-5">
-    <h1 class="h4 mb-3">{{ __('الطلبيات') }}</h1>
+    <div class="page-head">
+        <div>
+            <h1>{{ __('الطلبيات') }}</h1>
+            <p>{{ app()->getLocale() === 'ar' ? 'عدد النتائج:' : 'Results:' }} {{ $orders->total() }}</p>
+        </div>
+    </div>
 
-    <form method="GET" class="book-card p-3 mb-3 row g-2 mx-0">
+    <div class="book-card dash-card">
+    <form method="GET" class="toolbar row g-2 mx-0">
         <div class="col-md-3">
             <label class="filter-label">{{ __('الحالة') }}</label>
             <select name="status" class="form-select">
@@ -29,11 +35,11 @@
         </div>
         <div class="col-md-3 d-flex gap-2 align-items-end">
             <button class="btn btn-library flex-fill">{{ __('بحث') }}</button>
-            <a class="btn btn-outline-secondary" href="{{ route('admin.orders.index') }}">{{ __('إلغاء') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ route('admin.orders.index') }}">{{ app()->getLocale() === 'ar' ? 'مسح' : 'Clear' }}</a>
         </div>
     </form>
 
-    <div class="book-card p-3 table-responsive">
+    <div class="table-responsive">
         <table class="table align-middle mb-0">
             <thead>
                 <tr>
@@ -52,8 +58,8 @@
                 <tr>
                     <td class="fw-semibold">#{{ $order->id }}</td>
                     <td>{{ $order->user?->name }}</td>
-                    <td>{{ $order->created_at->format('Y-m-d') }}</td>
-                    <td>{{ number_format($order->items->sum(fn ($item) => $item->quantity * $item->unit_price)) }} {{ __('ل.س') }}</td>
+                    <td class="text-nowrap">{{ $order->created_at->format('Y-m-d') }}</td>
+                    <td class="text-nowrap">{{ number_format($order->items->sum(fn ($item) => $item->quantity * $item->unit_price)) }} {{ __('ل.س') }}</td>
                     <td>{{ $order->payment_method === 'wallet' ? __('محفظة') : __('كاش') }}</td>
                     <td><span class="badge {{ ['preparing' => 'text-bg-warning', 'shipped' => 'text-bg-info', 'delivered' => 'text-bg-success', 'returned' => 'text-bg-secondary'][$order->status] ?? 'text-bg-danger' }}">● {{ __($statuses[$order->status] ?? $order->status) }}</span></td>
                     <td><span class="badge {{ $order->payment_status === 'paid' ? 'text-bg-success' : 'text-bg-danger' }}">● {{ $order->payment_status === 'paid' ? __('مدفوع') : __('غير مدفوع') }}</span></td>
@@ -68,6 +74,7 @@
             @endforelse
             </tbody>
         </table>
+    </div>
     </div>
 
     <div class="mt-4">{{ $orders->links('pagination::bootstrap-5') }}</div>
