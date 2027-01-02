@@ -9,7 +9,9 @@ class FavoriteController extends Controller
 {
     public function index(Request $request)
     {
-        return response()->json(['book_ids' => $request->user()->favoriteBooks()->pluck('books.id')]);
+        $books = $request->user()->favoriteBooks()->with('category')->get()->makeHidden('pivot');
+
+        return response()->json(['book_ids' => $books->pluck('id'), 'books' => $books]);
     }
 
     public function toggle(Request $request, Book $book)
