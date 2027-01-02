@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\TelegramChat;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
@@ -10,6 +11,12 @@ use Illuminate\Validation\ValidationException;
 
 class Otp
 {
+    // كود واحد كل 60 ثانية لكل رقم
+    public static function cooldown(string $purpose, string $phone): void
+    {
+        abort_unless(Cache::add("otp-wait:$purpose:$phone", true, 60), 429, 'Please wait a minute before requesting a new code');
+    }
+
     public static function send(string $purpose, string $phone)
     {
         $code = (string) random_int(100000, 999999);
@@ -18,6 +25,19 @@ class Otp
 
         if (config('otp.driver') === 'notification' && $purpose === 'register') {
             return $code;
+        }
+
+        if (config('otp.driver') === 'telegram') {
+            $chat = TelegramChat::where('phone', $phone)->first();
+
+            if ($chat) {
+                Telegram::call('sendMessage', [
+                    'chat_id' => $chat->chat_id,
+                    'text' => "رمز التحقق في Smart Library: $code\nصالح لمدة 10 دقائق. لا تشاركه مع أحد.",
+                ]);
+            }
+
+            return;
         }
 
         if (config('otp.driver') === 'textbee') {

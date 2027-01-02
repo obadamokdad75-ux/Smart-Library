@@ -16,6 +16,7 @@ return [
 
     'telegram' => [
         'bot_token' => env('TELEGRAM_BOT_TOKEN'),
+        'bot_url' => env('TELEGRAM_BOT_URL', 'https://t.me/SmartLibrarySy_bot'),
     ],
 
     'postmark' => [

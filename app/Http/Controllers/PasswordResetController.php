@@ -13,8 +13,15 @@ class PasswordResetController extends Controller
     {
         $phone = $request->validate(['phone' => ['required', 'digits:10', 'starts_with:09']])['phone'];
 
+        // الانتظار قبل فحص الرقم، حتى ما ينكشف إذا كان مسجّلاً
+        Otp::cooldown('password', $phone);
+
         if (User::where('phone', $phone)->exists()) {
-            Otp::send('password', $phone);
+            try {
+                Otp::send('password', $phone);
+            } catch (\RuntimeException $e) {
+                report($e);
+            }
         }
 
         // نفس الرد سواء الرقم موجود أو لا
