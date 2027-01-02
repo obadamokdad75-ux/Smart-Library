@@ -21,7 +21,7 @@ class DashboardController extends Controller
                 'قيد التحضير' => Order::where('status', 'preparing')->count(),
                 'غير مدفوع' => Order::where('payment_status', 'unpaid')->count(),
             ],
-            'orders' => Order::with('user')->latest()->take(5)->get(),
+            'orders' => Order::with('user', 'items')->latest()->take(5)->get(),
             'lowStock' => Book::where('quantity', '<=', 2)->orderBy('quantity')->take(5)->get(),
             'statuses' => OrderController::STATUSES,
         ]);
