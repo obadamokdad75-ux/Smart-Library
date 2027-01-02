@@ -26,6 +26,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('books', BookController::class);
         Route::get('/wallets', [\App\Http\Controllers\Admin\WalletController::class, 'index'])->name('wallets');
         Route::post('/wallets/{user}', [\App\Http\Controllers\Admin\WalletController::class, 'charge'])->name('wallets.charge');
+Route::get('/wallets/{user}/history', [\App\Http\Controllers\Admin\WalletController::class, 'history'])->name('wallets.history');
         Route::get('reports', [\App\Http\Controllers\Admin\ReportController::class, 'index'])->name('reports');
         Route::resource('orders', OrderController::class)->only(['index', 'show']);
         Route::patch('orders/{order}/status', [OrderController::class, 'status'])->name('orders.status');

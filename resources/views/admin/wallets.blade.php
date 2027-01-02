@@ -20,7 +20,7 @@
             <tbody>
             @forelse ($users as $user)
                 <tr>
-                    <td class="fw-semibold">{{ $user->name }}</td>
+                    <td><span class="fw-semibold">{{ $user->name }}</span> <a class="btn btn-sm btn-outline-secondary mx-2" href="{{ route('admin.wallets.history', $user) }}">{{ __('السجل') }}</a></td>
                     <td><span dir="ltr">{{ $user->phone }}</span></td>
                     <td><span class="badge {{ $user->wallet > 0 ? 'text-bg-success' : 'text-bg-secondary' }}">{{ number_format($user->wallet) }} {{ __('ل.س') }}</span></td>
                     <td>

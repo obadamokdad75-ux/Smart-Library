@@ -15,6 +15,14 @@ class WalletController extends Controller
         ]);
     }
 
+    public function history(User $user)
+    {
+        return view('admin.wallet-history', [
+            'user' => $user,
+            'transactions' => \App\Models\WalletTransaction::where('user_id', $user->id)->latest('id')->paginate(15),
+        ]);
+    }
+
     public function charge(Request $request, User $user)
     {
         $data = $request->validate(['amount' => ['required', 'numeric', 'min:1', 'max:10000000']]);
