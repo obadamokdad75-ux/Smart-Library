@@ -2,9 +2,16 @@
 @section('title', $book->title)
 
 @section('content')
-<div class="container pb-5" style="max-width: 900px">
-    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-        <h1 class="h4 text-break">{{ $book->title }}</h1>
+@php
+    $ar = app()->getLocale() === 'ar';
+    $available = $book->quantity > 0;
+@endphp
+<div class="container pb-5" style="max-width: 980px">
+    <div class="page-head flex-nowrap align-items-start">
+        <div class="text-break">
+            <h1>{{ $book->title }}</h1>
+            <p>{{ $book->author }}</p>
+        </div>
         <a class="btn btn-outline-secondary text-nowrap" href="{{ route('admin.books.index') }}">{{ __('العودة للكتب') }}</a>
     </div>
 
@@ -12,32 +19,33 @@
 
     <div class="row g-3">
         <div class="col-md-4">
-            <div class="book-card p-3 text-center">
-                @if ($book->cover_image)
-                    <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}" class="img-fluid rounded" style="width: 100%; max-width: 220px; height: 300px; object-fit: cover;">
-                @else
-                    <div class="d-flex align-items-center justify-content-center bg-light text-secondary rounded mx-auto" style="max-width: 220px; height: 300px;">{{ __('لا توجد صورة للغلاف') }}</div>
-                @endif
+            <div class="book-card card-pad h-100">
+                <div class="cover-view">
+                    @if ($book->cover_image)
+                        <img src="{{ asset('storage/' . $book->cover_image) }}" alt="{{ $book->title }}">
+                    @else
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a2 2 0 012 2 2 2 0 012-2h6v15h-6a2 2 0 00-2 2 2 2 0 00-2-2H4zM12 6v15"/></svg>
+                    @endif
+                </div>
             </div>
         </div>
         <div class="col-md-8">
-            <div class="book-card p-4">
-                <div class="d-flex justify-content-between mb-3">
-                    <span class="text-secondary">{{ $book->author }}</span>
-                    <span class="badge {{ $book->quantity > 0 ? 'text-bg-success' : 'text-bg-danger' }}">● {{ $book->quantity > 0 ? __('متوفر') : __('نفد') }}</span>
+            <div class="book-card dash-card h-100">
+                <div class="dash-head">
+                    <h2>{{ $ar ? 'بيانات الكتاب' : 'Book details' }}</h2>
+                    <span class="badge {{ $available ? 'text-bg-success' : 'text-bg-danger' }}">● {{ $available ? __('متوفر') : __('نفد') }}</span>
                 </div>
-                <dl class="row">
-                    <dt class="col-4">{{ __('التصنيف') }}</dt>
-                    <dd class="col-8">{{ $book->category?->name }}</dd>
-                    <dt class="col-4">{{ __('الكمية') }}</dt>
-                    <dd class="col-8">{{ $book->quantity }}</dd>
-                    <dt class="col-4">{{ __('السعر') }}</dt>
-                    <dd class="col-8">{{ number_format($book->price) }} {{ __('ل.س') }}</dd>
-                    <dt class="col-4">{{ __('الوصف') }}</dt>
-                    <dd class="col-8 text-break">{{ $book->description ?: __('لا يوجد وصف') }}</dd>
-                </dl>
-                <div class="d-flex gap-2 border-top pt-3">
-                    <a class="btn btn-library" href="{{ route('admin.books.edit', $book) }}">{{ __('تعديل') }}</a>
+                <div class="card-pad">
+                    <dl class="info-list">
+                        <div><dt>{{ __('التصنيف') }}</dt><dd>{{ $book->category?->name }}</dd></div>
+                        <div><dt>{{ __('الكمية') }}</dt><dd>{{ $book->quantity }}</dd></div>
+                        <div><dt>{{ __('السعر') }}</dt><dd>{{ number_format($book->price) }} {{ __('ل.س') }}</dd></div>
+                    </dl>
+                    <h3 class="sub-title">{{ __('الوصف') }}</h3>
+                    <p class="text-break mb-0">{{ $book->description ?: __('لا يوجد وصف') }}</p>
+                </div>
+                <div class="card-actions">
+                    <a class="btn btn-library px-4" href="{{ route('admin.books.edit', $book) }}">{{ __('تعديل') }}</a>
                     <form method="POST" action="{{ route('admin.books.destroy', $book) }}" onsubmit="return confirm('{{ __('متأكد من حذف الكتاب؟') }}')">
                         @csrf @method('DELETE')
                         <button class="btn btn-outline-danger">{{ __('حذف') }}</button>
