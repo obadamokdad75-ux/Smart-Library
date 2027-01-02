@@ -18,6 +18,7 @@ class BookController extends Controller
             ->when($search !== '', fn ($query) => $query->where(fn ($w) => $w
                 ->where('title', 'like', "%{$search}%")
                 ->orWhere('author', 'like', "%{$search}%")))
+            ->when($request->boolean('low'), fn ($query) => $query->where('quantity', '<=', 2))
             ->when($request->query('category'), fn ($query, $id) => $query->where('category_id', $id))
             ->latest()
             ->paginate(10)

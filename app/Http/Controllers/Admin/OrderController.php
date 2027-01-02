@@ -32,6 +32,8 @@ class OrderController extends Controller
            'orders'   => Order::with('user', 'items')
                 ->when($request->query('status'), fn ($q, $status) => $q->where('status', $status))
                 ->when($request->query('payment'), fn ($q, $payment) => $q->where('payment_status', $payment))
+                // متل عدّاد الرئيسية: الملغاة ما بتنعدّ غير مدفوعة
+                ->when($request->query('payment') === 'unpaid', fn ($q) => $q->where('status', '!=', 'cancelled'))
                 ->when($request->query('date'), fn ($q, $date) => $q->whereDate('created_at', $date))
                 ->latest()
                 ->paginate(10)

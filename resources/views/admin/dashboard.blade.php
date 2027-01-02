@@ -22,7 +22,15 @@
     <div class="row g-3 mb-4">
         @foreach ($stats as $label => $value)
             <div class="col-6 col-md-4 col-xl-3">
-                <div @class(['book-card p-3 stat', 'stat-warning' => in_array($loop->index, [3, 5]), 'stat-danger' => $loop->index === 6])>
+                <a href="{{ [
+                        route('admin.books.index'),
+                        route('admin.categories.index'),
+                        route('admin.wallets'),
+                        route('admin.books.index', ['low' => 1]),
+                        route('admin.orders.index'),
+                        route('admin.orders.index', ['status' => 'preparing']),
+                        route('admin.orders.index', ['payment' => 'unpaid']),
+                    ][$loop->index] }}" @class(['book-card p-3 stat d-flex h-100 text-decoration-none text-reset', 'stat-warning' => in_array($loop->index, [3, 5]), 'stat-danger' => $loop->index === 6])>
                     <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ [
                         'M4 4h6a2 2 0 012 2 2 2 0 012-2h6v15h-6a2 2 0 00-2 2 2 2 0 00-2-2H4zM12 6v15',
                         'M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01',
@@ -36,7 +44,7 @@
                         <div class="text-secondary small">{{ __($label) }}</div>
                         <div class="fs-2 fw-bold">{{ $value }}</div>
                     </div>
-                </div>
+                </a>
             </div>
         @endforeach
     </div>
