@@ -54,33 +54,19 @@ class OrderController extends Controller
         $status = $request->validate(['status' => ['required', 'string']])['status'];
 
         DB::transaction(function () use ($order, $status) {
-            $order->refresh();
-
+           $order = Order::lockForUpdate()->findOrFail($order->id);
             if (! in_array($status, self::NEXT[$order->status] ?? [], true)) {
                 throw ValidationException::withMessages(['status' => 'لا يمكن الانتقال إلى هذه الحالة.']);
             }
-
-          if ($status === 'shipped') {
-                foreach ($order->items as $item) {
-                    // الإنقاص بيتم فقط إذا الكمية كافية، وأي فشل بيلغي كل العملية
-                    $done = Book::whereKey($item->book_id)
-                        ->where('quantity', '>=', $item->quantity)
-                        ->decrement('quantity', $item->quantity);
-
-                    if (! $done) {
-                        throw ValidationException::withMessages(['status' => __('الكمية غير كافية:') . ' ' . $item->book->title]);
-                    }
-                }
-            }
-         if ($status === 'returned') {
-        foreach ($order->items as $item) {
+if (in_array($status, ['returned', 'cancelled'], true)) {
+    foreach ($order->items as $item) {
         Book::whereKey($item->book_id)->increment('quantity', $item->quantity);
-            }
-            }
+    }
+}
 
             $order->update(['status' => $status]);
 
-            // إلغاء طلبية مدفوعة من المحفظة يعيد المبلغ
+
             if ($status === 'cancelled' && $order->payment_method === 'wallet') {
                 $total = $order->items->sum(fn ($item) => $item->quantity * $item->unit_price);
                 $order->user()->increment('wallet', $total);

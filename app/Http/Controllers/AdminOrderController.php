@@ -23,14 +23,7 @@ class AdminOrderController extends Controller
             $next = ['preparing' => 'shipped', 'shipped' => 'delivered', 'delivered' => 'returned'];
             abort_if(($next[$order->status] ?? null) !== $status, 422, 'Status change not allowed');
 
-            if ($status === 'shipped') {
-                foreach ($order->items as $item) {
-                    $done = Book::whereKey($item->book_id)
-                        ->where('quantity', '>=', $item->quantity)
-                        ->decrement('quantity', $item->quantity);
-                    abort_if(! $done, 422, 'Not enough quantity: ' . $item->book->title);
-                }
-            }
+          
 
             if ($status === 'returned') {
                 foreach ($order->items as $item) {
