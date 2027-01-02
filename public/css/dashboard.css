@@ -61,3 +61,19 @@ body { background: var(--bg); color: #1f2937; margin: 0; }
 .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn:disabled { opacity: .35; pointer-events: none; }
 .filter-label { font-size: .85rem; color: #6b7280; margin-bottom: 4px; }
+
+.login-side { position: relative; }
+.login-lang { position: absolute; top: 20px; inset-inline-end: 20px; background: #fff; }
+.login-card { width: 100%; max-width: 420px; padding: 40px 32px; text-align: center; box-shadow: 0 18px 40px rgba(20,33,61,.10); }
+.login-card form { text-align: start; }
+.login-logo { width: 96px; height: 96px; border-radius: 26px; background: rgba(255,255,255,.12); display: grid; place-items: center; margin-bottom: 24px; }
+.login-logo svg { width: 52px; height: 52px; }
+.login-features { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.login-features span { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 30px; }
+.login-features svg { width: 18px; height: 18px; }
+.login-logo svg, .login-features svg, .password-box svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.password-box { position: relative; }
+.password-box input { padding-right: 48px; }
+.password-box button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: #6b7280; }
+.password-box svg { width: 20px; height: 20px; }
+.login-cover { background: linear-gradient(150deg, rgba(15,118,110,.78), rgba(20,33,61,.90)), url('../images/login-bg.svg') center / cover no-repeat; background-color: var(--navy); }
