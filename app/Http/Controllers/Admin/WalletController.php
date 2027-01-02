@@ -19,7 +19,10 @@ class WalletController extends Controller
     {
         $data = $request->validate(['amount' => ['required', 'numeric', 'min:1', 'max:10000000']]);
 
-        $user->increment('wallet', $data['amount']);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($user, $data) {
+            $user->increment('wallet', $data['amount']);
+            \App\Models\WalletTransaction::record($user->id, 'topup', $data['amount'], null, auth()->id());
+        });
 
         return back()->with('success', 'تم شحن المحفظة.');
     }

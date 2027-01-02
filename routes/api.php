@@ -76,4 +76,4 @@ Route::middleware('throttle:10,1')->prefix('password')->group(function () {
     Route::post('reset', [\App\Http\Controllers\PasswordResetController::class, 'reset']);
 });
 
-Route::middleware('auth:sanctum')->get('/wallet', fn (\Illuminate\Http\Request $request) => response()->json(['balance' => $request->user()->wallet]));
+Route::middleware('auth:sanctum')->get('/wallet', fn (\Illuminate\Http\Request $request) => response()->json(['balance' => $request->user()->wallet, 'transactions' => \App\Models\WalletTransaction::where('user_id', $request->user()->id)->latest('id')->get(['type', 'amount', 'balance_after', 'order_id', 'created_at'])]));

@@ -70,6 +70,7 @@ if (in_array($status, ['returned', 'cancelled'], true)) {
             if ($status === 'cancelled' && $order->payment_method === 'wallet') {
                 $total = $order->items->sum(fn ($item) => $item->quantity * $item->unit_price);
                 $order->user()->increment('wallet', $total);
+                \App\Models\WalletTransaction::record($order->user_id, 'refund', $total, $order->id, auth()->id());
                 $order->update(['payment_status' => 'unpaid']);
             }
 

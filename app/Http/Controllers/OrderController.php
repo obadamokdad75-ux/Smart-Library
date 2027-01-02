@@ -58,6 +58,7 @@ class OrderController extends Controller
                 abort_if(! $paid, 422, 'Not enough wallet balance');
 
                 $order->update(['payment_method' => 'wallet', 'payment_status' => 'paid']);
+                \App\Models\WalletTransaction::record($request->user()->id, 'payment', -$total, $order->id);
             }
 
             foreach (User::where('role', 'admin')->get() as $admin) {

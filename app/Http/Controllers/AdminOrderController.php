@@ -49,6 +49,8 @@ class AdminOrderController extends Controller
 
     public function updatePayment(Request $request, Order $order)
     {
+        abort_if($order->payment_method === 'wallet', 422, 'Wallet orders are updated automatically');
+
         $order->update($request->validate(['payment_status' => ['required', 'in:paid,unpaid']]));
 
         return response()->json(['order' => $order]);
