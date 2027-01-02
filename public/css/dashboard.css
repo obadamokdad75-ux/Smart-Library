@@ -163,3 +163,12 @@ body { font-size: .9375rem; }
 .stat-success .stat-icon { background: #e6f4ec; color: var(--success); }
 .unit { font-size: .875rem; font-weight: 500; color: var(--muted); }
 .charge-form { display: flex; gap: 8px; max-width: 260px; min-width: 200px; }
+/* order details */
+.card-pad { padding: 14px 18px; }
+.card-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line); background: #f9fafc; }
+.card-total strong { font-size: 1.125rem; color: var(--navy); }
+.info-list { margin: 0; font-size: .875rem; }
+.info-list div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.info-list dt { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.info-list dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+.dash-card td .book-title { min-width: 9em; }
