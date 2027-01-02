@@ -53,3 +53,9 @@ body { background: var(--bg); color: #1f2937; margin: 0; }
 }
 .stat-icon { color: var(--teal); }
 .stat-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.book-title { color: var(--navy); font-weight: 600; text-decoration: none; }
+.book-title:hover { color: var(--teal); }
+.icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); }
+.icon-btn:hover { border-color: var(--teal); color: var(--teal); }
+.icon-btn.danger:hover { border-color: #b91c1c; color: #b91c1c; }
+.icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
