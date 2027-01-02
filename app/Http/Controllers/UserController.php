@@ -14,12 +14,14 @@ class UserController extends Controller
         $request->validate([
             'name' => 'string|max:20|required',
             'phone' => 'string|max:10|max:10|required||unique:users,phone|starts_with:09',
-            'password' => 'string|min:8|required|confirmed'
+            'password' => 'string|min:8|required|confirmed',
+            'verified_email' => 'nullable|unique:users,email',
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'phone' => $request->phone,
+            'email' => $request->input('verified_email'),
             'password' => Hash::make($request->password),
         ]);
        return response()->json([

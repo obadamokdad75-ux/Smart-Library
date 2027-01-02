@@ -35,6 +35,8 @@ return [
     'mimes'           => ':attribute يجب أن يكون من نوع: :values.',
     'uploaded'        => 'تعذّر رفع :attribute.',
 
+    'email'           => 'حقل :attribute ليس بريداً إلكترونياً صحيحاً.',
+
     'custom' => [
         'items.*.return_date' => [
             'after'           => 'تاريخ الإرجاع يجب أن يكون بعد اليوم.',
@@ -43,6 +45,7 @@ return [
     ],
 
     'attributes' => [
+        'email' => 'البريد الإلكتروني', 'verified_email' => 'البريد الإلكتروني', 'stars' => 'التقييم', 'channel' => 'طريقة الإرسال',
         'name' => 'الاسم', 'phone' => 'رقم الهاتف', 'password' => 'كلمة المرور', 'code' => 'رمز التحقق',
         'title' => 'العنوان', 'author' => 'المؤلف', 'category_id' => 'التصنيف', 'quantity' => 'الكمية',
         'price' => 'السعر', 'description' => 'الوصف', 'cover_image' => 'صورة الغلاف', 'amount' => 'المبلغ',

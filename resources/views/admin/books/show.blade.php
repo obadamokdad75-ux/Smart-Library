@@ -40,6 +40,7 @@
                         <div><dt>{{ __('التصنيف') }}</dt><dd>{{ $book->category?->name }}</dd></div>
                         <div><dt>{{ __('الكمية') }}</dt><dd>{{ $book->quantity }}</dd></div>
                         <div><dt>{{ __('السعر') }}</dt><dd>{{ number_format($book->price) }} {{ __('ل.س') }}</dd></div>
+                        <div><dt>{{ __('التقييم') }}</dt><dd>{{ $book->ratings()->exists() ? '★ ' . number_format($book->ratings()->avg('stars'), 1) . ' (' . $book->ratings()->count() . ')' : __('لا يوجد تقييم') }}</dd></div>
                     </dl>
                     <h3 class="sub-title">{{ __('الوصف') }}</h3>
                     <p class="text-break mb-0">{{ $book->description ?: __('لا يوجد وصف') }}</p>

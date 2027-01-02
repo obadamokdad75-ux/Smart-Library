@@ -20,5 +20,6 @@
     "Cannot delete a book that is part of an order": "لا يمكن حذف كتاب موجود ضمن طلبية",
     "Cannot delete a category that has books": "لا يمكن حذف تصنيف يحتوي على كتب",
     "(and :count more error)": "(و:count خطأ آخر)",
-    "(and :count more errors)": "(و:count أخطاء أخرى)"
+    "(and :count more errors)": "(و:count أخطاء أخرى)",
+    "You can only rate a book you have received": "يمكنك تقييم الكتب التي استلمتها فقط"
 }

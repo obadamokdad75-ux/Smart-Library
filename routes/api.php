@@ -59,6 +59,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/favorites', [\App\Http\Controllers\FavoriteController::class, 'index']);
     Route::post('/favorites/{book}', [\App\Http\Controllers\FavoriteController::class, 'toggle']);
+    Route::post('/books/{book}/rating', [\App\Http\Controllers\RatingController::class, 'store']);
 });
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin/reports')->group(function () {
     Route::get('/orders', [\App\Http\Controllers\ReportController::class, 'orders']);

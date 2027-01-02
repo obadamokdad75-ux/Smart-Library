@@ -16,6 +16,11 @@ class Book extends Model
     'cover_image',
 ];
 
+    public function ratings()
+    {
+        return $this->hasMany(BookRating::class);
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);

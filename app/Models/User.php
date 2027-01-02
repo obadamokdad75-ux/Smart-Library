@@ -17,7 +17,7 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
-    protected $fillable = ['name', 'phone', 'password', 'role'];
+    protected $fillable = ['name', 'phone', 'email', 'password', 'role'];
 
     /**
      * The attributes that should be hidden for serialization.

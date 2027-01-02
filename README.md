@@ -25,9 +25,16 @@ php artisan serve
 
 | المتغير | الاستخدام |
 |---|---|
-| `OTP_DRIVER` | طريقة إرسال رمز التحقق: `log` (بملف `storage/logs`) أو `notification` أو `telegram` أو `textbee` |
+| `OTP_DRIVER` | طريقة إرسال رمز التحقق: `log` (بملف `storage/logs`) أو `telegram` أو `textbee` |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_URL` | بوت تليجرام |
 | `TEXTBEE_API_KEY` | إرسال SMS |
+| `MAIL_*` | إرسال رمز التحقق على الإيميل (`MAIL_MAILER=smtp`) |
+
+## الإيميل والتقييم
+
+- `register/send-code` بيقبل `email` اختياري، وإذا انبعت بيوصل الرمز عليه.
+- `password/send-code` بيقبل `channel=email` ليوصل الرمز على الإيميل المحفوظ.
+- `POST /api/books/{book}/rating` مع `stars` من 1 لـ 5، للكتب المستلمة فقط.
 
 لا ترفع ملف `.env` على Git.
 

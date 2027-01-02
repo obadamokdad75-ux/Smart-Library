@@ -10,9 +10,18 @@ class RegisterOtpController extends Controller
 {
     public function send(Request $request)
     {
-        $phone = $request->validate(['phone' => ['required', 'digits:10', 'starts_with:09', 'unique:users,phone']])['phone'];
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => strtolower(trim($request->input('email')))]);
+        }
 
-        if (config('otp.driver') === 'telegram' && ! TelegramChat::where('phone', $phone)->exists()) {
+        $data = $request->validate([
+            'phone' => ['required', 'digits:10', 'starts_with:09', 'unique:users,phone'],
+            'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
+        ]);
+        $phone = $data['phone'];
+        $email = $data['email'] ?? null;
+
+        if (! $email && config('otp.driver') === 'telegram' && ! TelegramChat::where('phone', $phone)->exists()) {
             return response()->json([
                 'message' => 'Open the Telegram bot and share your number first',
                 'telegram_url' => config('services.telegram.bot_url'),
@@ -22,15 +31,14 @@ class RegisterOtpController extends Controller
         Otp::cooldown('register', $phone);
 
         try {
-            $code = Otp::send('register', $phone);
+            Otp::send('register', $phone, $email);
         } catch (\RuntimeException $e) {
             report($e);
 
             return response()->json(['message' => 'Could not send the code, try again later'], 503);
         }
 
-
-        return response()->json(['message' => 'Code sent'] + ($code ? ['notification' => "Smart Library code: $code", 'code' => $code] : []));
+        return response()->json(['message' => 'Code sent']);
     }
 
     public function verify(Request $request)

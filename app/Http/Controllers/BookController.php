@@ -38,6 +38,8 @@ class BookController extends Controller
         $search = trim((string) $request->query('q'));
 
         $books = Book::with('category')
+            ->withAvg('ratings', 'stars')
+            ->withCount('ratings')
             ->when($search !== '', fn ($query) => $query->where(fn ($w) => $w
                 ->where('title', 'like', "%{$search}%")
                 ->orWhere('author', 'like', "%{$search}%")
@@ -51,7 +53,7 @@ class BookController extends Controller
     public function show(Book $book)
     {
         return response()->json([
-            'book' => $book->load('category'),
+            'book' => $book->load('category')->loadAvg('ratings', 'stars')->loadCount('ratings'),
         ], 200);
     }
 

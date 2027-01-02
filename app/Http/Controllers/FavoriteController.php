@@ -9,7 +9,7 @@ class FavoriteController extends Controller
 {
     public function index(Request $request)
     {
-        $books = $request->user()->favoriteBooks()->with('category')->get()->makeHidden('pivot');
+        $books = $request->user()->favoriteBooks()->with('category')->withAvg('ratings', 'stars')->withCount('ratings')->get()->makeHidden('pivot');
 
         return response()->json(['book_ids' => $books->pluck('id'), 'books' => $books]);
     }

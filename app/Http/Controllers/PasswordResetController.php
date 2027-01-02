@@ -11,14 +11,19 @@ class PasswordResetController extends Controller
 {
     public function sendCode(Request $request)
     {
-        $phone = $request->validate(['phone' => ['required', 'digits:10', 'starts_with:09']])['phone'];
+        $data = $request->validate([
+            'phone'   => ['required', 'digits:10', 'starts_with:09'],
+            'channel' => ['nullable', 'in:sms,email'],
+        ]);
+        $phone = $data['phone'];
 
         // الانتظار قبل فحص الرقم، حتى ما ينكشف إذا كان مسجّلاً
         Otp::cooldown('password', $phone);
 
-        if (User::where('phone', $phone)->exists()) {
+        if ($user = User::where('phone', $phone)->first()) {
             try {
-                Otp::send('password', $phone);
+                // الإيميل من قاعدة البيانات حصراً، مو من الطلب
+                Otp::send('password', $phone, ($data['channel'] ?? null) === 'email' ? $user->email : null);
             } catch (\RuntimeException $e) {
                 report($e);
             }
