@@ -4,22 +4,14 @@
 @section('content')
 @php
     $book = 'M4 4h6a2 2 0 012 2 2 2 0 012-2h6v15h-6a2 2 0 00-2 2 2 2 0 00-2-2H4zM12 6v15';
-    $features = [
-        'الكتب' => $book,
-        'الطلبيات' => 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
-        'المحافظ' => 'M3 6h15v3h3v11H3zM16 14h.01',
-    ];
 @endphp
 <div class="login-screen">
     <div class="login-cover">
-        <div class="login-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $book }}"/></svg></div>
-        <h2>Smart Library</h2>
-        <p>{{ __('إدارة الكتب والطلبيات من مكان واحد.') }}</p>
-        <div class="login-features">
-            @foreach ($features as $label => $icon)
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg>{{ __($label) }}</span>
-            @endforeach
+        <div class="login-brand">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $book }}"/></svg></span>
+            Smart Library
         </div>
+        <h2>{{ __('إدارة الكتب والطلبيات من مكان واحد.') }}</h2>
     </div>
     <div class="login-side">
         <a class="lang-btn login-lang" href="{{ route('admin.lang', app()->getLocale() === 'ar' ? 'en' : 'ar') }}">{{ app()->getLocale() === 'ar' ? 'English' : 'العربية' }}</a>
