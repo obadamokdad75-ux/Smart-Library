@@ -19,7 +19,7 @@ class OrderController extends Controller
         'cancelled' => 'ملغاة',
     ];
 
-    // الانتقالات المسموحة، حتى ما تنقص الكمية مرتين
+
     public const NEXT = [
         'preparing' => ['shipped', 'cancelled'],
         'delivered'=>['returned'],
@@ -29,7 +29,7 @@ class OrderController extends Controller
     public function index(Request $request)
     {
         return view('admin.orders.index', [
-            'orders'   => Order::with('user')
+           'orders'   => Order::with('user', 'items')
                 ->when($request->query('status'), fn ($q, $status) => $q->where('status', $status))
                 ->when($request->query('payment'), fn ($q, $payment) => $q->where('payment_status', $payment))
                 ->when($request->query('date'), fn ($q, $date) => $q->whereDate('created_at', $date))

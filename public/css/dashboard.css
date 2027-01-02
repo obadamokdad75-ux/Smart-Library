@@ -60,3 +60,4 @@ body { background: var(--bg); color: #1f2937; margin: 0; }
 .icon-btn.danger:hover { border-color: #b91c1c; color: #b91c1c; }
 .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn:disabled { opacity: .35; pointer-events: none; }
+.filter-label { font-size: .85rem; color: #6b7280; margin-bottom: 4px; }
