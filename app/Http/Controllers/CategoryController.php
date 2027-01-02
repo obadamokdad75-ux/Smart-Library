@@ -56,6 +56,10 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
+        if ($category->books()->exists()) {
+            return response()->json(['message' => 'Cannot delete a category that has books'], 422);
+        }
+
         $category->delete();
 
         return response()->json([

@@ -86,6 +86,10 @@ class BookController extends Controller
 
     public function destroy(Book $book)
     {
+        if ($book->orderItems()->exists()) {
+            return response()->json(['message' => 'Cannot delete a book that is part of an order'], 422);
+        }
+
         if ($book->cover_image) {
             Storage::disk('public')->delete($book->cover_image);
         }
