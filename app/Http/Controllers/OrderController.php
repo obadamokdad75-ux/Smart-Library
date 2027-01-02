@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use App\Models\Order;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Models\Order;
 
 class OrderController extends Controller
 {
@@ -37,51 +38,53 @@ class OrderController extends Controller
             foreach ($data['items'] as $item) {
                 $book = Book::findOrFail($item['book_id']);
 
-             abort_if($book->quantity < $item['quantity'], 422, __('Not enough quantity: :title', ['title' => $book->title]));
 
+                $reserved = Book::whereKey($book->id)
+                    ->where('quantity', '>=', $item['quantity'])
+                    ->decrement('quantity', $item['quantity']);
+
+                abort_if(! $reserved, 422, __('Not enough quantity: :title', ['title' => $book->title]));
 
                 $order->items()->create($item + ['unit_price' => $book->price]);
             }
+
             if (($data['payment_method'] ?? 'cash') === 'wallet') {
                 $total = $order->items()->get()->sum(fn ($item) => $item->quantity * $item->unit_price);
 
-
-                $paid = \App\Models\User::whereKey($request->user()->id)
+                $paid = User::whereKey($request->user()->id)
                     ->where('wallet', '>=', $total)
                     ->decrement('wallet', $total);
 
-              $reserved = Book::whereKey($book->id)
-    ->where('quantity', '>=', $item['quantity'])
-    ->decrement('quantity', $item['quantity']);
-
-abort_if(! $reserved, 422, __('Not enough quantity: :title', ['title' => $book->title]));
+                abort_if(! $paid, 422, 'Not enough wallet balance');
 
                 $order->update(['payment_method' => 'wallet', 'payment_status' => 'paid']);
             }
 
-            foreach (\App\Models\User::where('role', 'admin')->get() as $admin) {
-            $order->notifications()->create([
-           'user_id' => $admin->id,
-           'title'   => 'طلب استعارة جديد #' . $order->id,
-          'message' => 'من: ' . $request->user()->name,
-          'is_read' => false,
-    ]);
-}
+            foreach (User::where('role', 'admin')->get() as $admin) {
+                $order->notifications()->create([
+                    'user_id' => $admin->id,
+                    'title'   => 'طلب استعارة جديد #' . $order->id,
+                    'message' => 'من: ' . $request->user()->name,
+                    'is_read' => false,
+                ]);
+            }
+
             return $order;
         });
 
         return response()->json(['order' => $order->fresh('items.book')], 201);
     }
+
     public function updateStatus(Request $request, Order $order)
-{
-    abort_if($order->user_id != $request->user()->id, 403);
+    {
+        abort_if($order->user_id != $request->user()->id, 403);
 
-    $request->validate(['status' => ['required', 'in:delivered']]);
+        $request->validate(['status' => ['required', 'in:delivered']]);
 
-    abort_if($order->status !== 'shipped', 422, 'Order has not been shipped yet');
+        abort_if($order->status !== 'shipped', 422, 'Order has not been shipped yet');
 
-    $order->update(['status' => 'delivered']);
+        $order->update(['status' => 'delivered']);
 
-    return response()->json(['order' => $order->load('items.book')]);
-}
+        return response()->json(['order' => $order->load('items.book')]);
+    }
 }
