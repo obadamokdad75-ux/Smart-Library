@@ -33,6 +33,7 @@ class ReportController extends Controller
 
         $books = Order_item::with('book:id,title')
             ->whereHas('order', fn ($q) => $q
+                ->where('status', '!=', 'cancelled')
                 ->whereDate('created_at', '>=', $period['from'])
                 ->whereDate('created_at', '<=', $period['to']))
             ->selectRaw('book_id, sum(quantity) as total')
